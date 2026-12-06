@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0f1115" />
+<title>Officina Meccanica Torcoletti Matteo & Paolo – Lucrezia di Cartoceto (PU)</title>
+<meta name="description" content="Officina meccanica a Lucrezia di Cartoceto: riparazione auto, moto e furgoni, tagliandi, gommista, elettrauto e diagnostica. Chiama o scrivi su WhatsApp." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<style>
+  :root {
+    --bg: #0f1115;
+    --fg: #eceef1;
+    --steel: #9aa3ae;
+    --red: #e63946;
+    --wa: #25d366;
+    --glass: rgba(255, 255, 255, 0.035);
+    --line: rgba(255, 255, 255, 0.08);
+    --head: "Chakra Petch", system-ui, sans-serif;
+    --body: "Inter", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: var(--bg); }
+  body {
+    font-family: var(--body);
+    color: var(--fg);
+    background: var(--bg);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+  .eyebrow {
+    font-family: var(--head);
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--red);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--red); }
+  h1, h2, h3 { font-family: var(--head); font-weight: 700; line-height: 1.08; text-wrap: balance; }
+  h2 { font-size: clamp(30px, 5vw, 46px); }
+  .muted { color: var(--steel); }
+  .glass {
+    background: var(--glass);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 18px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    font-family: var(--head); font-weight: 600; font-size: 15px; letter-spacing: 0.04em;
+    padding: 14px 22px; border-radius: 12px; border: 1px solid transparent;
+    transition: transform .2s, background .2s, border-color .2s;
+    min-height: 48px;
+  }
+  .btn svg { width: 18px; height: 18px; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+  .btn-red { background: var(--red); color: var(--fg); }
+  .btn-red:hover { background: #f04a57; }
+  .btn-ghost { border-color: rgba(255,255,255,.18); background: rgba(255,255,255,.03); }
+  .btn-ghost:hover { border-color: var(--steel); }
+  .btn-wa { background: var(--wa); color: var(--bg); }
+
+  /* NAV */
+  header.nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    background: rgba(15, 17, 21, 0.72);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+  .logo { font-family: var(--head); font-weight: 700; font-size: 18px; letter-spacing: 0.08em; display: flex; align-items: center; gap: 10px; }
+  .logo span { color: var(--red); }
+  .logo small { font-weight: 500; color: var(--steel); letter-spacing: 0.04em; font-size: 14px; }
+  .nav nav { display: none; gap: 28px; font-size: 14px; color: var(--steel); }
+  .nav nav a:hover { color: var(--fg); }
+  .nav .btn { padding: 10px 16px; min-height: 42px; font-size: 14px; }
+  @media (min-width: 900px) { .nav nav { display: flex; } }
+  @media (max-width: 420px) { .logo small { display: none; } }
+
+  /* HERO */
+  .hero { position: relative; padding: 110px 0 60px; min-height: 100svh; display: flex; align-items: center; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at 70% 45%, #000 20%, transparent 70%);
+  }
+  .hero .wrap { display: flex; flex-direction: column; gap: 40px; position: relative; }
+  .hero-copy { display: flex; flex-direction: column; gap: 22px; }
+  .hero h1 { font-size: clamp(38px, 7.2vw, 72px); }
+  .hero h1 em { font-style: normal; color: var(--red); }
+  .hero p.lead { font-size: 18px; max-width: 540px; color: var(--steel); text-wrap: pretty; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; color: var(--steel); }
+  .hero-tags span { border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; display: inline-flex; gap: 6px; align-items: center; }
+  .hero-tags svg { width: 14px; height: 14px; color: var(--red); }
+
+  .engine-wrap { position: relative; display: flex; justify-content: center; will-change: transform; }
+  .engine-frame {
+    position: relative; width: min(100%, 420px); aspect-ratio: 400 / 540;
+    border-radius: 26px; padding: 14px;
+  }
+  .engine-frame svg { width: 100%; height: 100%; display: block; }
+  .engine-label {
+    position: absolute; left: 22px; top: 20px; font-family: var(--head); font-size: 11px;
+    letter-spacing: .2em; color: var(--steel); text-transform: uppercase;
+  }
+  .stroke-label {
+    position: absolute; right: 22px; top: 20px; font-family: var(--head); font-size: 11px;
+    letter-spacing: .2em; color: var(--red); text-transform: uppercase;
+  }
+  @media (min-width: 900px) {
+    .hero .wrap { flex-direction: row; align-items: center; justify-content: space-between; }
+    .hero-copy { flex: 1 1 55%; }
+    .engine-wrap { flex: 1 1 40%; }
+  }
+
+  /* RPM BADGE */
+  .rpm {
+    position: fixed; z-index: 40; left: 16px; bottom: 16px;
+    padding: 12px 14px 12px; border-radius: 14px; width: 210px;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px),
+      linear-gradient(180deg, #1b1f26, #12151a);
+    border: 1px solid rgba(255,255,255,.1);
+    box-shadow: 0 10px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  .rpm-top { display: flex; justify-content: space-between; align-items: center; font-family: var(--head); font-size: 10px; letter-spacing: .22em; color: var(--steel); }
+  .rpm-top .shift { width: 8px; height: 8px; border-radius: 50%; background: #3a1418; transition: background .08s, box-shadow .08s; }
+  .rpm-top .shift.on { background: var(--red); box-shadow: 0 0 10px var(--red); }
+  .rpm-val { font-family: var(--head); font-weight: 700; font-size: 34px; line-height: 1.1; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 6px; margin-top: 2px; }
+  .rpm-val small { font-size: 12px; color: var(--steel); font-weight: 500; letter-spacing: .1em; }
+  .rpm-bar { display: flex; gap: 3px; margin-top: 8px; }
+  .rpm-bar i { flex: 1; height: 8px; border-radius: 2px; background: rgba(255,255,255,.07); transition: background .06s; }
+  .rpm-bar i.on { background: var(--fg); }
+  .rpm-bar i.on.hot { background: var(--red); }
+  .rpm-scale { display: flex; justify-content: space-between; font-size: 9px; color: var(--steel); margin-top: 4px; font-family: var(--head); }
+  @media (max-width: 520px) { .rpm { width: 168px; padding: 10px 12px; } .rpm-val { font-size: 26px; } }
+
+  /* SECTIONS */
+  section.block { padding: 90px 0; position: relative; }
+  .sec-head { display: flex; flex-direction: column; gap: 14px; margin-bottom: 44px; max-width: 680px; }
+  .sec-head p { color: var(--steel); font-size: 17px; text-wrap: pretty; }
+
+  .services { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 640px) { .services { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1040px) { .services { grid-template-columns: repeat(4, 1fr); } }
+  .svc { padding: 26px; display: flex; flex-direction: column; gap: 14px; transition: border-color .25s, transform .25s; }
+  .svc:hover { border-color: rgba(230,57,70,.5); transform: translateY(-4px); }
+  .svc .ico {
+    width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(145deg, #2a2f37, #171a20); border: 1px solid rgba(255,255,255,.1); color: var(--red);
+  }
+  .svc .ico svg { width: 24px; height: 24px; }
+  .svc h3 { font-size: 20px; }
+  .svc p { color: var(--steel); font-size: 15px; }
+  .svc .tag { margin-top: auto; font-family: var(--head); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--fg); opacity: .7; }
+
+  .why { display: flex; flex-direction: column; gap: 28px; }
+  @media (min-width: 900px) { .why { flex-direction: row; align-items: stretch; } .why > * { flex: 1; } }
+  .why-media { position: relative; border-radius: 20px; overflow: hidden; min-height: 320px; border: 1px solid var(--line); }
+  .why-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.85) contrast(1.05); }
+  .why-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(15,17,21,.92)); }
+  .why-media .cap { position: absolute; left: 22px; right: 22px; bottom: 20px; z-index: 1; display: flex; flex-direction: column; gap: 4px; }
+  .why-media .cap strong { font-family: var(--head); font-size: 22px; }
+  .points { display: flex; flex-direction: column; gap: 14px; }
+  .point { padding: 22px; display: flex; gap: 16px; align-items: flex-start; }
+  .point svg { width: 22px; height: 22px; color: var(--red); flex-shrink: 0; margin-top: 3px; }
+  .point h3 { font-size: 19px; margin-bottom: 4px; }
+  .point p { color: var(--steel); font-size: 15px; }
+
+  .reviews { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 28px; }
+  @media (min-width: 760px) { .reviews { grid-template-columns: repeat(3, 1fr); } }
+  .rev { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .stars { display: flex; gap: 3px; color: var(--red); }
+  .stars svg { width: 16px; height: 16px; fill: currentColor; }
+  .rev blockquote { font-size: 16px; line-height: 1.55; }
+  .rev cite { font-style: normal; font-size: 13px; color: var(--steel); margin-top: auto; }
+
+  .contact { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 900px) { .contact { grid-template-columns: 1.1fr 1fr; } }
+  .card { padding: 26px; display: flex; flex-direction: column; gap: 18px; }
+  .row { display: flex; gap: 14px; align-items: flex-start; }
+  .row svg { width: 20px; height: 20px; color: var(--red); flex-shrink: 0; margin-top: 3px; }
+  .row .k { font-family: var(--head); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--steel); }
+  .row .v { font-size: 17px; font-weight: 500; }
+  .row a.v:hover { color: var(--red); }
+  .hours { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .hours td { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .hours td:last-child { text-align: right; font-variant-numeric: tabular-nums; color: var(--steel); }
+  .hours tr.today td { color: var(--fg); font-weight: 600; }
+  .hours tr.today td:first-child::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--red); margin-right: 8px; vertical-align: middle; }
+  .status { display: inline-flex; align-items: center; gap: 8px; font-family: var(--head); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); align-self: flex-start; }
+  .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--steel); }
+  .status.open i { background: var(--wa); box-shadow: 0 0 8px var(--wa); }
+  .status.closed i { background: var(--red); }
+  .infos { display: flex; flex-wrap: wrap; gap: 8px; }
+  .infos span { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; color: var(--steel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+  .infos svg { width: 16px; height: 16px; color: var(--fg); }
+
+  footer { border-top: 1px solid var(--line); padding: 36px 0 110px; color: var(--steel); font-size: 14px; }
+  footer .wrap { display: flex; flex-direction: column; gap: 10px; }
+  footer strong { color: var(--fg); font-family: var(--head); font-weight: 600; letter-spacing: .02em; }
+  @media (min-width: 760px) { footer .wrap { flex-direction: row; justify-content: space-between; align-items: flex-end; } footer { padding-bottom: 36px; } }
+
+  .wa-float {
+    position: fixed; right: 16px; bottom: 16px; z-index: 45;
+    width: 60px; height: 60px; border-radius: 50%;
+    background: var(--wa); color: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 10px 26px rgba(37, 211, 102, .35);
+    transition: transform .2s;
+  }
+  .wa-float:hover { transform: scale(1.06); }
+  .wa-float svg { width: 28px; height: 28px; }
+  .wa-float::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--wa); animation: ping 2.4s infinite; }
+  @keyframes ping { 0% { transform: scale(1); opacity: .7; } 80%, 100% { transform: scale(1.5); opacity: 0; } }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .wa-float::before { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Torcoletti Officina Meccanica, torna su">TORCOLETTI <span>|</span> <small>Officina Meccanica</small></a>
+    <nav aria-label="Sezioni">
+      <a href="#servizi">Servizi</a>
+      <a href="#perche">Perché noi</a>
+      <a href="#contatti">Orari e contatti</a>
+    </nav>
+    <a class="btn btn-red" href="tel:+390721897863"><i data-lucide="phone"></i>Chiama Ora</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="eyebrow">Lucrezia di Cartoceto · PU</div>
+        <h1>Officina Meccanica <em>Torcoletti</em> Matteo &amp; Paolo</h1>
+        <p class="lead">Esperienza ultra decennale a Lucrezia di Cartoceto. Competenza, onestà e cura artigianale per la tua auto, moto e furgone.</p>
+        <div class="cta-row">
+          <a class="btn btn-red" href="https://wa.me/393356258492" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>Scrivici su WhatsApp</a>
+          <a class="btn btn-ghost" href="tel:+390721897863"><i data-lucide="phone-call"></i>Chiama in Officina</a>
+        </div>
+        <div class="hero-tags">
+          <span><i data-lucide="car"></i>Auto</span>
+          <span><i data-lucide="bike"></i>Moto</span>
+          <span><i data-lucide="truck"></i>Furgoni</span>
+          <span><i data-lucide="badge-check"></i>Rete Assoservice</span>
+        </div>
+      </div>
+
+      <div class="engine-wrap" id="engineWrap">
+        <div class="engine-frame glass">
+          <div class="engine-label">Ciclo 4T</div>
+          <div class="stroke-label" id="strokeLabel">Aspirazione</div>
+          <svg viewBox="0 0 400 540" role="img" aria-label="Animazione di un pistone con biella e albero motore che accelera mentre scorri la pagina">
+            <defs>
+              <linearGradient id="alu" x1="0" x2="1">
+                <stop offset="0" stop-color="#5b636e"/>
+                <stop offset=".35" stop-color="#c9cfd6"/>
+                <stop offset=".55" stop-color="#eef1f4"/>
+                <stop offset=".8" stop-color="#8d96a1"/>
+                <stop offset="1" stop-color="#4d545e"/>
+              </linearGradient>
+              <linearGradient id="steelV" x1="0" x2="1">
+                <stop offset="0" stop-color="#3b414a"/>
+                <stop offset=".5" stop-color="#9aa3ae"/>
+                <stop offset="1" stop-color="#3b414a"/>
+              </linearGradient>
+              <linearGradient id="bore" x1="0" x2="1">
+                <stop offset="0" stop-color="#14171c"/>
+                <stop offset=".5" stop-color="#232830"/>
+                <stop offset="1" stop-color="#14171c"/>
+              </linearGradient>
+              <radialGradient id="fire" cx=".5" cy="0" r="1">
+                <stop offset="0" stop-color="#fff4d6"/>
+                <stop offset=".25" stop-color="#ffb347"/>
+                <stop offset=".6" stop-color="#e63946"/>
+                <stop offset="1" stop-color="#e63946" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="sparkG">
+                <stop offset="0" stop-color="#ffffff"/>
+                <stop offset=".35" stop-color="#9fd8ff"/>
+                <stop offset="1" stop-color="#9fd8ff" stop-opacity="0"/>
+              </radialGradient>
+              <pattern id="brushed" width="4" height="4" patternUnits="userSpaceOnUse">
+                <rect width="4" height="4" fill="#1d2128"/>
+                <rect width="4" height="1" fill="#232831"/>
+              </pattern>
+              <clipPath id="boreClip"><rect x="122" y="100" width="156" height="270"/></clipPath>
+            </defs>
+
+            <!-- engine block -->
+            <rect x="92" y="88" width="216" height="300" rx="10" fill="url(#brushed)" stroke="#2c323b"/>
+            <g stroke="#2a3038" stroke-width="2">
+              <line x1="92" y1="140" x2="122" y2="140"/><line x1="92" y1="180" x2="122" y2="180"/>
+              <line x1="92" y1="220" x2="122" y2="220"/><line x1="92" y1="260" x2="122" y2="260"/>
+              <line x1="278" y1="140" x2="308" y2="140"/><line x1="278" y1="180" x2="308" y2="180"/>
+              <line x1="278" y1="220" x2="308" y2="220"/><line x1="278" y1="260" x2="308" y2="260"/>
+            </g>
+            <rect x="122" y="100" width="156" height="270" fill="url(#bore)"/>
+
+            <!-- cylinder head -->
+            <rect x="80" y="54" width="240" height="46" rx="8" fill="url(#steelV)"/>
+            <rect x="80" y="96" width="240" height="4" fill="#0f1115" opacity=".6"/>
+            <!-- valves -->
+            <g id="valveIn"><rect x="146" y="30" width="6" height="66" fill="#7f8893"/><rect x="134" y="94" width="30" height="6" rx="2" fill="#aeb5be"/></g>
+            <g id="valveEx"><rect x="248" y="30" width="6" height="66" fill="#7f8893"/><rect x="236" y="94" width="30" height="6" rx="2" fill="#aeb5be"/></g>
+            <!-- spark plug -->
+            <rect x="190" y="14" width="20" height="26" rx="3" fill="#e9ecef"/>
+            <rect x="186" y="38" width="28" height="14" rx="2" fill="#7f8893"/>
+            <rect x="196" y="52" width="8" height="46" fill="#5b636e"/>
+
+            <!-- combustion chamber flash -->
+            <g clip-path="url(#boreClip)">
+              <rect id="flame" x="122" y="100" width="156" height="60" fill="url(#fire)" opacity="0"/>
+              <rect id="intake" x="122" y="100" width="156" height="60" fill="#9aa3ae" opacity="0"/>
+            </g>
+            <circle id="spark" cx="200" cy="102" r="22" fill="url(#sparkG)" opacity="0"/>
+
+            <!-- crankcase -->
+            <circle cx="200" cy="430" r="98" fill="#15181d" stroke="#2c323b" stroke-width="2"/>
+            <circle cx="200" cy="430" r="88" fill="none" stroke="#1f242b" stroke-width="10" stroke-dasharray="2 10"/>
+
+            <!-- crankshaft -->
+            <g id="crank">
+              <path d="M200 340 a32 32 0 0 1 32 32 L240 470 a46 46 0 0 1 -80 0 L168 372 a32 32 0 0 1 32 -32z" fill="url(#steelV)" stroke="#2c323b"/>
+              <path d="M150 470 a52 52 0 0 0 100 0 z" fill="#5b636e"/>
+              <circle cx="200" cy="370" r="15" fill="#c9cfd6" stroke="#4d545e" stroke-width="3"/>
+            </g>
+            <circle cx="200" cy="430" r="18" fill="#2a2f37" stroke="#9aa3ae" stroke-width="3"/>
+            <circle cx="200" cy="430" r="5" fill="#e63946"/>
+
+            <!-- connecting rod -->
+            <g id="rod">
+              <path d="M-12 0 L12 0 L8 170 L-8 170 Z" fill="url(#steelV)" stroke="#2c323b"/>
+              <circle cx="0" cy="0" r="16" fill="#8d96a1" stroke="#3b414a" stroke-width="3"/>
+              <circle cx="0" cy="0" r="6" fill="#1d2128"/>
+              <circle cx="0" cy="170" r="22" fill="#8d96a1" stroke="#3b414a" stroke-width="3"/>
+              <circle cx="0" cy="170" r="12" fill="#1d2128"/>
+            </g>
+
+            <!-- piston -->
+            <g id="piston">
+              <rect x="126" y="-40" width="148" height="90" rx="6" fill="url(#alu)"/>
+              <rect x="126" y="-30" width="148" height="5" fill="#3b414a"/>
+              <rect x="126" y="-18" width="148" height="5" fill="#3b414a"/>
+              <rect x="126" y="-6" width="148" height="4" fill="#4d545e" opacity=".7"/>
+              <circle cx="200" cy="0" r="10" fill="#c9cfd6" stroke="#4d545e" stroke-width="2"/>
+            </g>
+
+            <text x="200" y="526" text-anchor="middle" fill="#9aa3ae" font-family="Chakra Petch, sans-serif" font-size="11" letter-spacing="3">SCORRI PER DARE GAS</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="servizi">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Servizi</div>
+        <h2>Tutto quello che serve al tuo mezzo, sotto lo stesso tetto</h2>
+        <p>Dalla manutenzione ordinaria agli interventi più complessi: un'unica officina di fiducia per auto, moto e furgoni.</p>
+      </div>
+      <div class="services">
+        <article class="svc glass reveal">
+          <div class="ico"><i data-lucide="wrench"></i></div>
+          <h3>Riparazione Auto, Moto e Furgoni</h3>
+          <p>Meccanica generale e straordinaria: motore, frizione, distribuzione, freni, sospensioni e scarico.</p>
+          <div class="tag">Meccanica</div>
+        </article>
+        <article class="svc glass reveal">
+          <div class="ico"><i data-lucide="clipboard-check"></i></div>
+          <h3>Tagliandi e Manutenzione</h3>
+          <p>Controlli completi e ricambi di qualità, nel rispetto delle specifiche del costruttore.</p>
+          <div class="tag">Rete Assoservice</div>
+        </article>
+        <article class="svc glass reveal">
+          <div class="ico"><i data-lucide="disc-3"></i></div>
+          <h3>Pneumatici e Gommista</h3>
+          <p>Vendita, montaggio, equilibratura e riparazione gomme, estive, invernali e 4 stagioni.</p>
+          <div class="tag">Gommista</div>
+        </article>
+        <article class="svc glass reveal">
+          <div class="ico"><i data-lucide="cpu"></i></div>
+          <h3>Elettrauto e Diagnostica</h3>
+          <p>Analisi elettronica avanzata, lettura centraline e risoluzione guasti elettrici.</p>
+          <div class="tag">Diagnosi</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="perche">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Perché sceglierci</div>
+        <h2>La fiducia si guadagna un tagliando alla volta</h2>
+        <p>Siamo un'officina di famiglia: ti spieghiamo cosa serve davvero, quanto costa e perché. Senza sorprese.</p>
+      </div>
+      <div class="why">
+        <div class="why-media reveal">
+          <video src="./motore.mp4" autoplay muted loop playsinline aria-label="Video di un motore in officina"></video>
+          <div class="cap"><strong>Matteo &amp; Paolo</strong><span class="muted">Mani esperte, attrezzatura moderna</span></div>
+        </div>
+        <div class="points">
+          <div class="point glass reveal">
+            <i data-lucide="gauge"></i>
+            <div><h3>Esperienza ultra decennale</h3><p>Anni di lavoro su ogni tipo di mezzo, dalle utilitarie ai furgoni da lavoro, fino alle moto.</p></div>
+          </div>
+          <div class="point glass reveal">
+            <i data-lucide="file-text"></i>
+            <div><h3>Preventivi chiari e onesti</h3><p>Massima trasparenza: prima di intervenire sai cosa facciamo e quanto spendi.</p></div>
+          </div>
+          <div class="point glass reveal">
+            <i data-lucide="hand-heart"></i>
+            <div><h3>Cortesia e cura del dettaglio</h3><p>Ogni mezzo viene trattato come fosse il nostro, con attenzione artigianale.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reviews">
+        <figure class="rev glass reveal">
+          <div class="stars" aria-label="5 stelle su 5"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+          <blockquote>“Onestà rara al giorno d'oggi, competenza e cortesia. Ti dicono solo quello che serve davvero.”</blockquote>
+          <cite>Cliente da Cartoceto</cite>
+        </figure>
+        <figure class="rev glass reveal">
+          <div class="stars" aria-label="5 stelle su 5"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+          <blockquote>“Il punto di riferimento a Lucrezia per auto e moto. Seri, veloci e precisi.”</blockquote>
+          <cite>Cliente da Lucrezia</cite>
+        </figure>
+        <figure class="rev glass reveal">
+          <div class="stars" aria-label="5 stelle su 5"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+          <blockquote>“Preventivo rispettato al centesimo e furgone pronto nei tempi promessi. Consigliatissimi.”</blockquote>
+          <cite>Cliente dalla Valle del Metauro</cite>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contatti">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Orari e contatti</div>
+        <h2>Passa in officina o prenota con un messaggio</h2>
+        <p>Si consiglia l'appuntamento: così possiamo dedicare al tuo mezzo tutto il tempo che merita.</p>
+      </div>
+      <div class="contact">
+        <div class="card glass reveal">
+          <div class="row"><i data-lucide="map-pin"></i><div><div class="k">Indirizzo</div><div class="v">Via Edmondo De Amicis, 10<br/>61030 Lucrezia di Cartoceto (PU)</div></div></div>
+          <div class="row"><i data-lucide="smartphone"></i><div><div class="k">Cellulare / WhatsApp</div><a class="v" href="https://wa.me/393356258492" target="_blank" rel="noopener">335 625 8492</a></div></div>
+          <div class="row"><i data-lucide="phone"></i><div><div class="k">Telefono fisso</div><a class="v" href="tel:+390721897863">0721 897863</a></div></div>
+          <div class="infos">
+            <span><i data-lucide="credit-card"></i>Carte, Bancomat e NFC</span>
+            <span><i data-lucide="square-parking"></i>Parcheggio</span>
+            <span><i data-lucide="accessibility"></i>Ingresso accessibile</span>
+            <span><i data-lucide="calendar-check"></i>Su appuntamento</span>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-red" href="https://www.google.com/maps/search/?api=1&query=Via+Edmondo+De+Amicis+10+61030+Lucrezia+PU" target="_blank" rel="noopener"><i data-lucide="navigation"></i>Apri su Google Maps</a>
+            <a class="btn btn-ghost" href="tel:+390721897863"><i data-lucide="phone-call"></i>Chiama</a>
+          </div>
+        </div>
+        <div class="card glass reveal">
+          <div class="status" id="status"><i></i><span>Orari</span></div>
+          <table class="hours" aria-label="Orari di apertura">
+            <tbody>
+              <tr data-days="1,2,3,4,5"><td>Lunedì – Venerdì</td><td>08:00 – 12:30 / 14:30 – 19:00</td></tr>
+              <tr data-days="6"><td>Sabato</td><td>08:30 – 12:30</td></tr>
+              <tr data-days="0"><td>Domenica</td><td>Chiuso</td></tr>
+            </tbody>
+          </table>
+          <p class="muted" style="font-size:14px">Per urgenze o ritiri fuori orario scrivici su WhatsApp: ti rispondiamo appena possibile.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <strong>Officina Meccanica Torcoletti Matteo &amp; Paolo S.n.c.</strong><br/>
+      Via Edmondo De Amicis, 10 – 61030 Lucrezia di Cartoceto (PU)
+    </div>
+    <div>P.IVA 00148940414 · © <span id="year"></span></div>
+  </div>
+</footer>
+
+<aside class="rpm" aria-live="off" aria-label="Contagiri">
+  <div class="rpm-top"><span>CONTAGIRI RPM</span><span class="shift" id="shift"></span></div>
+  <div class="rpm-val"><span id="rpmNum">0850</span><small>RPM</small></div>
+  <div class="rpm-bar" id="rpmBar"></div>
+  <div class="rpm-scale"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span></div>
+</aside>
+
+<a class="wa-float" href="https://wa.me/393356258492" target="_blank" rel="noopener" aria-label="Scrivi a Matteo e Paolo su WhatsApp">
+  <i data-lucide="message-circle"></i>
+</a>
+
+<script>
+  if (window.lucide) lucide.createIcons();
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // ===== Engine animation =====
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const IDLE = 850, MAX = 7800, REDLINE = 6200;
+  const CX = 200, CY = 430, R = 60, L = 170;
+  const piston = document.getElementById("piston");
+  const rod = document.getElementById("rod");
+  const crank = document.getElementById("crank");
+  const flame = document.getElementById("flame");
+  const intake = document.getElementById("intake");
+  const spark = document.getElementById("spark");
+  const valveIn = document.getElementById("valveIn");
+  const valveEx = document.getElementById("valveEx");
+  const strokeLabel = document.getElementById("strokeLabel");
+  const rpmNum = document.getElementById("rpmNum");
+  const shift = document.getElementById("shift");
+  const engineWrap = document.getElementById("engineWrap");
+
+  const bar = document.getElementById("rpmBar");
+  const SEG = 16;
+  for (let i = 0; i < SEG; i++) {
+    const s = document.createElement("i");
+    if ((i + 1) / SEG * 8000 > REDLINE) s.classList.add("hot");
+    bar.appendChild(s);
+  }
+  const segs = [...bar.children];
+
+  let rpm = IDLE, target = IDLE, angle = 0, last = performance.now();
+  let lastY = scrollY, lastStroke = "";
+
+  addEventListener("scroll", () => {
+    const y = scrollY;
+    const d = Math.abs(y - lastY);
+    lastY = y;
+    target = Math.min(MAX, target + d * 22);
+  }, { passive: true });
+
+  const STROKES = ["Scoppio", "Scarico", "Aspirazione", "Compressione"];
+
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+
+    target = IDLE + (target - IDLE) * Math.pow(0.18, dt);
+    rpm += (target - rpm) * Math.min(1, dt * 7);
+
+    // visual speed: idle ~0.7 rev/s, top ~5 rev/s so motion stays readable at 60 FPS
+    const revPerSec = (reduce ? 0.25 : 0.7) + ((rpm - IDLE) / (MAX - IDLE)) * (reduce ? 1 : 4.3);
+    angle += revPerSec * Math.PI * 2 * dt;
+
+    const s = Math.sin(angle), c = Math.cos(angle);
+    const pinX = CX + R * s, pinY = CY - R * c;
+    const wristY = CY - (R * c + Math.sqrt(L * L - R * R * s * s));
+    const rodDeg = -Math.asin((R * s) / L) * 180 / Math.PI;
+
+    piston.setAttribute("transform", `translate(0 ${wristY.toFixed(2)})`);
+    rod.setAttribute("transform", `translate(${CX} ${wristY.toFixed(2)}) rotate(${rodDeg.toFixed(2)})`);
+    crank.setAttribute("transform", `rotate(${(angle * 180 / Math.PI).toFixed(2)} ${CX} ${CY})`);
+
+    // chamber height follows the piston crown
+    const crown = wristY - 40;
+    const h = Math.max(0, crown - 100);
+    flame.setAttribute("height", h.toFixed(1));
+    intake.setAttribute("height", h.toFixed(1));
+
+    // 4-stroke cycle: 0 = TDC at start of power stroke
+    const cyc = ((angle % (4 * Math.PI)) + 4 * Math.PI) % (4 * Math.PI);
+    const phase = Math.floor(cyc / Math.PI);
+    const t = (cyc % Math.PI) / Math.PI;
+
+    const sparkI = cyc < 0.35 ? 1 - cyc / 0.35 : 0;
+    spark.setAttribute("opacity", sparkI.toFixed(2));
+    spark.setAttribute("r", (16 + sparkI * 14).toFixed(1));
+    flame.setAttribute("opacity", phase === 0 ? (1 - t * 0.85).toFixed(2) : "0");
+    intake.setAttribute("opacity", phase === 2 ? (0.12 * Math.sin(t * Math.PI)).toFixed(3) : "0");
+
+    const lift = Math.sin(t * Math.PI) * 10;
+    valveEx.setAttribute("transform", `translate(0 ${phase === 1 ? lift.toFixed(1) : 0})`);
+    valveIn.setAttribute("transform", `translate(0 ${phase === 2 ? lift.toFixed(1) : 0})`);
+
+    if (STROKES[phase] !== lastStroke) { lastStroke = STROKES[phase]; strokeLabel.textContent = lastStroke; }
+
+    // tachometer
+    const shown = Math.round(rpm / 10) * 10;
+    rpmNum.textContent = String(shown).padStart(4, "0");
+    const lit = Math.round((rpm / 8000) * SEG);
+    for (let i = 0; i < SEG; i++) segs[i].classList.toggle("on", i < lit);
+    shift.classList.toggle("on", rpm > REDLINE && Math.floor(now / 90) % 2 === 0);
+
+    // parallax on hero engine
+    if (!reduce && scrollY < innerHeight * 1.2) {
+      engineWrap.style.transform = `translate3d(0, ${(scrollY * 0.18).toFixed(1)}px, 0)`;
+    }
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  // ===== Reveal on scroll =====
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 4) * 80}ms`;
+    io.observe(el);
+  });
+
+  // ===== Open / closed status (Europe/Rome) =====
+  (function () {
+    const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Rome", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
+    const get = (t) => parts.find((p) => p.type === t).value;
+    const day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(get("weekday"));
+    const mins = parseInt(get("hour"), 10) * 60 + parseInt(get("minute"), 10);
+    const slots = day >= 1 && day <= 5 ? [[480, 750], [870, 1140]] : day === 6 ? [[510, 750]] : [];
+    const open = slots.some(([a, b]) => mins >= a && mins < b);
+    const el = document.getElementById("status");
+    el.classList.add(open ? "open" : "closed");
+    el.querySelector("span").textContent = open ? "Aperto ora" : "Chiuso ora";
+    document.querySelectorAll(".hours tr").forEach((tr) => {
+      if (tr.dataset.days.split(",").map(Number).includes(day)) tr.classList.add("today");
+    });
+  })();
+</script>
+</body>
+</html>
